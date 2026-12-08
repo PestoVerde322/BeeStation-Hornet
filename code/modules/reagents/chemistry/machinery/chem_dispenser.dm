@@ -24,7 +24,6 @@
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	circuit = /obj/item/circuitboard/machine/chem_dispenser
 
-
 	var/obj/item/stock_parts/cell/cell
 	var/powerefficiency = 0.1
 	var/amount = 30
@@ -33,6 +32,8 @@
 	var/nopower_state = "dispenser_nopower"
 	var/has_panel_overlay = TRUE
 	var/obj/item/reagent_containers/beaker = null
+	/// Max size that can fit inside a chemDispenser, we don't want endless gloom and despair don't we?
+	var/max_reagent_container_size = WEIGHT_CLASS_MEDIUM
 	//dispensable_reagents is copypasted in plumbing synthesizers. Please update accordingly. (I didn't make it global because that would limit custom chem dispensers)
 	var/list/dispensable_reagents = list(
 		/datum/reagent/aluminium,
@@ -352,6 +353,9 @@
 		update_appearance()
 		return
 	if(default_deconstruction_crowbar(I))
+		return
+	if (I.w_class > max_reagent_container_size)
+		user.balloon_alert(user, "too big!")
 		return
 	if(istype(I, /obj/item/reagent_containers) && !(I.item_flags & ABSTRACT) && I.is_open_container())
 		var/obj/item/reagent_containers/B = I

@@ -57819,7 +57819,7 @@
 "rec" = (
 /obj/item/reagent_containers/cup/glass/bottle/wine,
 /obj/structure/table/wood/fancy,
-/obj/item/reagent_containers/cup/glass/trophy{
+/obj/item/reagent_containers/cup/trophy{
 	pixel_x = 9;
 	pixel_y = 8
 	},

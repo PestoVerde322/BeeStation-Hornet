@@ -1,7 +1,7 @@
 /obj/item/reagent_containers
 	abstract_type = /obj/item/reagent_containers
 	name = "Container"
-	desc = "..."
+	desc = "It's a... Container... Of some sort... But surely can hold some liquid"
 	icon = 'icons/obj/chemical.dmi'
 	w_class = WEIGHT_CLASS_TINY
 	item_flags = ISWEAPON

@@ -10,16 +10,6 @@
 	/// Blood type used when we're created without any blood data
 	var/default_blood_type = BLOOD_TYPE_UNIVERSAL
 
-/datum/glass_style/shot_glass/blood
-	required_drink_type = /datum/reagent/blood
-	icon_state = "shotglassred"
-
-/datum/glass_style/drinking_glass/blood
-	required_drink_type = /datum/reagent/blood
-	name = "glass of tomato juice"
-	desc = "Are you sure this is tomato juice?" 
-	icon_state = "glass_red"
-
 /datum/reagent/blood/on_new(list/data)
 	. = ..()
 	// If we were artificially created without blood data, we still want to have the blood_reagent element for exposure effects
@@ -45,10 +35,6 @@
 	chemical_flags = CHEMICAL_RNG_GENERAL | CHEMICAL_RNG_BOTANY
 	description = "You don't even want to think about what's in here."
 	taste_description = "gross iron"
-
-/datum/glass_style/shot_glass/liquidgibs
-	required_drink_type = /datum/reagent/liquidgibs
-	icon_state = "shotglassred"
 
 /datum/reagent/vaccine
 	//data must contain virus type
@@ -99,16 +85,6 @@
 	var/cooling_temperature = 2
 	process_flags = ORGANIC | SYNTHETIC
 	default_container = /obj/item/reagent_containers/cup/glass/waterbottle
-
-/datum/glass_style/shot_glass/water
-	required_drink_type = /datum/reagent/water
-	icon_state = "shotglassclear"
-
-/datum/glass_style/drinking_glass/water
-	required_drink_type = /datum/reagent/water
-	name = "glass of water"
-	desc = "The father of all refreshments."
-	icon_state = "glass_clear"
 
 /*
  *	Water reaction to turf
@@ -200,12 +176,6 @@
 	chemical_flags = CHEMICAL_RNG_GENERAL | CHEMICAL_RNG_FUN | CHEMICAL_RNG_BOTANY | CHEMICAL_GOAL_BOTANIST_HARVEST | REAGENT_UNAFFECTED_BY_METABOLISM | REAGENT_CLEANS
 	self_consuming = TRUE //divine intervention won't be limited by the lack of a liver
 	default_container = /obj/item/reagent_containers/cup/glass/bottle/holywater
-
-/datum/glass_style/drinking_glass/holywater
-	required_drink_type = /datum/reagent/water/holywater
-	name = "glass of holy water"
-	desc = "A glass of holy water."
-	icon_state = "glass_clear"
 
 /datum/reagent/water/holywater/on_new(list/data)
 	// Tracks the total amount of deciseconds that the reagent has been metab'd for, for the purpose of deconversion
@@ -1078,12 +1048,6 @@
 	taste_description = "gross metal"
 	process_flags = ORGANIC | SYNTHETIC
 	addiction_types = list(/datum/addiction/alcohol = 300)
-
-/datum/glass_style/drinking_glass/fuel
-	required_drink_type = /datum/reagent/fuel
-	name = "glass of welder fuel"
-	desc = "Unless you're an industrial tool, this is probably not safe for consumption."
-	icon_state = "dr_gibb_glass"
 
 /datum/reagent/fuel/expose_mob(mob/living/exposed_mob, method = TOUCH, reac_volume)//Splashing people with welding fuel to make them easy to ignite!
 	if(method == TOUCH || method == VAPOR)
@@ -2185,11 +2149,6 @@ Basically, we fill the time between now and 2s from now with hands based off the
 		"MY GOD THEY'RE INSIDE ME!!",
 		"GET THEM OUT!!",
 	)
-
-/datum/glass_style/drinking_glass/ants
-	required_drink_type = /datum/reagent/ants
-	name = "glass of ants"
-	desc = "Bottoms up...?"
 
 /datum/reagent/ants/on_mob_life(mob/living/carbon/victim, delta_time)
 	. = ..()

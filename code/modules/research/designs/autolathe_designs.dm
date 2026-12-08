@@ -492,7 +492,7 @@
 
 /datum/design/pillbottle
 	name = "Pill Bottle"
-	build_type = AUTOLATHE
+	build_type = AUTOLATHE | PROTOLATHE ///should be avviable also in the medical protolathe
 	materials = list(/datum/material/iron = 20, /datum/material/glass = 100)
 	build_path = /obj/item/storage/pill_bottle
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_MEDICAL + RND_SUBCATEGORY_MEDICAL_CHEMISTRY)

@@ -64885,6 +64885,7 @@
 /obj/effect/turf_decal/tile/yellow{
 	dir = 4
 	},
+/obj/item/reagent_containers/cup/bucket,
 /turf/open/floor/iron,
 /area/station/medical/chemistry)
 "wvC" = (

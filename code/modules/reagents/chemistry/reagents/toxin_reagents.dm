@@ -359,18 +359,6 @@
 	metabolization_rate = 1.5 * REAGENTS_METABOLISM
 	taste_description = "piss water"
 
-/datum/glass_style/drinking_glass/fakebeer
-	required_drink_type = /datum/reagent/toxin/fakebeer
-
-/datum/glass_style/drinking_glass/fakebeer/New()
-	. = ..()
-	// Copy styles from the beer drinking glass datum
-	var/datum/glass_style/copy_from = /datum/glass_style/drinking_glass/beer
-	name = initial(copy_from.name)
-	desc = initial(copy_from.desc)
-	icon = initial(copy_from.icon)
-	icon_state = initial(copy_from.icon_state)
-
 /datum/reagent/toxin/fakebeer/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)
 	. = ..()
 	switch(current_cycle)

@@ -8630,7 +8630,7 @@
 /area/centcom/wizard_station)
 "awR" = (
 /obj/structure/table/wood,
-/obj/item/reagent_containers/cup/glass/trophy/gold_cup,
+/obj/item/reagent_containers/cup/trophy/gold_cup,
 /turf/open/floor/carpet/grimy,
 /area/centcom/tdome/observation)
 "awS" = (

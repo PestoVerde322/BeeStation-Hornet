@@ -1,102 +1,9 @@
-////////////////////////////////////////////////////////////////////////////////
-/// Drinks.
-////////////////////////////////////////////////////////////////////////////////
-/obj/item/reagent_containers/cup/glass
-	abstract_type = /obj/item/reagent_containers/cup/glass
-	name = "drink"
-	desc = "yummy"
-	icon = 'icons/obj/drinks/drinks.dmi'
-	icon_state = null
-	possible_transfer_amounts = list(5,10,15,20,25,30,50)
-	resistance_flags = NONE
-	custom_price = 15	// We dont yet have a way to calculate price based on contents
-
-	isGlass = TRUE
-
-
-/obj/item/reagent_containers/cup/glass/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
-	. = ..()
-	if(!.) //if the bottle wasn't caught
-		smash(hit_atom, throwingdatum?.get_thrower(), throwingdatum)
-
-/obj/item/reagent_containers/cup/glass/proc/smash(atom/target, atom/thrower, datum/thrownthing/throwingdatum)
-	if(!isGlass)
-		return FALSE
-	if(QDELING(src) || !target) //Invalid loc
-		return FALSE
-	if(ismob(thrower) && bartender_check(target, thrower) && throwingdatum)
-		return FALSE
-	var/splash_target = QDELETED(target) ? target.drop_location() : target
-	splash_reagents(splash_target, astype(thrower, /mob), allow_closed_splash = TRUE)
-	var/obj/item/broken_bottle/broken = new (loc)
-	broken.mimic_broken(src, target)
-	qdel(src)
-	return TRUE
-
-/obj/item/reagent_containers/cup/glass/bullet_act(obj/projectile/P)
-	. = ..()
-	if(!(P.nodamage) && P.damage_type == BRUTE && !QDELETED(src))
-		var/atom/T = get_turf(src)
-		smash(T)
-
-
-/obj/item/reagent_containers/cup/glass/trophy
-	name = "pewter cup"
-	desc = "Everyone gets a trophy."
-	icon = 'icons/obj/drinks/bottles.dmi'
-	icon_state = "pewter_cup"
-	w_class = WEIGHT_CLASS_TINY
-	force = 1
-	throwforce = 1
-	amount_per_transfer_from_this = 5
-	custom_materials = list(/datum/material/iron=100)
-	has_variable_transfer_amount = FALSE
-	volume = 5
-	obj_flags = parent_type::obj_flags | CONDUCTS_ELECTRICITY
-	resistance_flags = FIRE_PROOF
-	isGlass = FALSE
-
-/obj/item/reagent_containers/cup/glass/trophy/gold_cup
-	name = "gold cup"
-	desc = "You're winner!"
-	icon = 'icons/obj/drinks/bottles.dmi'
-	icon_state = "golden_cup"
-	w_class = WEIGHT_CLASS_BULKY
-	force = 14
-	throwforce = 10
-	amount_per_transfer_from_this = 20
-	custom_materials = list(/datum/material/gold=1000)
-	volume = 150
-
-/obj/item/reagent_containers/cup/glass/trophy/silver_cup
-	name = "silver cup"
-	desc = "Best loser!"
-	icon = 'icons/obj/drinks/bottles.dmi'
-	icon_state = "silver_cup"
-	w_class = WEIGHT_CLASS_NORMAL
-	force = 10
-	throwforce = 8
-	amount_per_transfer_from_this = 15
-	custom_materials = list(/datum/material/silver=800)
-	volume = 100
-
-
-/obj/item/reagent_containers/cup/glass/trophy/bronze_cup
-	name = "bronze cup"
-	desc = "At least you ranked!"
-	icon = 'icons/obj/drinks/bottles.dmi'
-	icon_state = "bronze_cup"
-	w_class = WEIGHT_CLASS_SMALL
-	force = 5
-	throwforce = 4
-	amount_per_transfer_from_this = 10
-	custom_materials = list(/datum/material/iron=400)
-	volume = 25
-
 ///////////////////////////////////////////////Drinks
 //Notes by Darem: Drinks are simply containers that start preloaded. Unlike condiments, the contents can be ingested directly
 // rather then having to add it to something else first. They should only contain liquids. They have a default container size of 50.
 // Formatting is the same as food.
+
+//Pigeon footnote: fuck this file, fuck this shit, you're getting more realistic, fuck you.
 
 /obj/item/reagent_containers/cup/glass/coffee
 	name = "robust coffee"
@@ -155,7 +62,6 @@
 	drink_type = SUGAR
 	resistance_flags = FREEZE_PROOF
 	custom_price = PAYCHECK_MEDIUM * 1.2
-
 
 /obj/item/reagent_containers/cup/glass/dry_ramen
 	name = "cup ramen"

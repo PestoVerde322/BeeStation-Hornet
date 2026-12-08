@@ -75201,7 +75201,7 @@
 	dir = 4;
 	pixel_x = -27
 	},
-/obj/item/reagent_containers/cup/glass/trophy{
+/obj/item/reagent_containers/cup/trophy{
 	icon_state = "golden_cup";
 	desc = "It doesn't appear to actually be made out of gold.";
 	pixel_y = 55;

@@ -42,6 +42,8 @@
 	var/static/list/patch_styles = list()
 	/// List of available condibottle styles for UI
 	var/static/list/condi_styles = list()
+	/// Max size that can fit inside a chemMaster, we don't want endless gloom and despair don't we?
+	var/max_reagent_container_size = WEIGHT_CLASS_MEDIUM
 
 	// Persistent UI states
 	var/saved_name_state = "Auto"
@@ -132,11 +134,12 @@
 /obj/machinery/chem_master/attackby(obj/item/I, mob/user, list/modifiers)
 	if(default_deconstruction_screwdriver(user, "mixer0_nopower", "mixer0", I))
 		return
-
 	else if(default_deconstruction_crowbar(I))
 		return
-
 	if(default_unfasten_wrench(user, I))
+		return
+	if (I.w_class > max_reagent_container_size)
+		user.balloon_alert(user, "too big!")
 		return
 	if(istype(I, /obj/item/reagent_containers) && !(I.item_flags & ABSTRACT) && I.is_open_container())
 		. = TRUE // no afterattack
@@ -462,7 +465,7 @@
 				if("bottle")
 					var/obj/item/reagent_containers/cup/bottle/P
 					for(var/i in 1 to amount)
-						P = new/obj/item/reagent_containers/cup/bottle(drop_location())
+						P = new/obj/item/reagent_containers/cup/bottle(drop_location())//aaa
 						P.name = trim("[name] bottle")
 						P.label_name = trim(name)
 						adjust_item_drop_location(P)

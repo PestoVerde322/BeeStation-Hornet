@@ -54,6 +54,7 @@
 		/datum/design/titaniumglass_alloy,
 		/datum/design/xenoartifact_labeller,
 		/datum/design/xlarge_beaker,
+		/datum/design/pillbottle,
 	)
 
 /datum/techweb_node/basic_tools
